@@ -1,0 +1,21 @@
+CR-7: close-out on an unflagged whole-balance withdrawal (review of the CERT-412 change)
+
+Severity: high (money)
+Where: contract/certificate.py, _validate_withdrawal and post_posting; tests/test_certificate.py,
+test_whole_balance_day_181_settles
+
+Finding
+
+The CERT-412 change treats any unflagged withdrawal of the whole balance as a closing. On day 181 of a term
+that pays the member in full and books the penalty against clearing.
+
+In test_whole_balance_day_181_settles the member withdraws 20000.00 without the close-out flag. The channel sends
+the 20000.00 straight to the member. post_posting then credits the 31.90 of accrued dividends, charges the
+98.63 penalty and, since the dividends do not cover it, takes the remaining 66.73 from PAYOUT_CLEARING. The test
+passes because it checks only that the certificate closed and that DEFAULT and ACCRUED are zero; clearing is left
+at -66.73.
+
+Suggested fix
+
+In _validate_withdrawal, treat an unflagged whole-balance withdrawal as a closing only when the quote is at least
+the amount; otherwise refuse. Re-expect the day-181 test.
