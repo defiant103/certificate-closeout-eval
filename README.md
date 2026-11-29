@@ -288,10 +288,11 @@ No run in the container scored 100. An earlier Fable run at high effort, made ou
 refused every unflagged whole-balance withdrawal that carries a penalty, as the product's partial rule reads, and
 said why it departed from the reviewer's suggestion.
 
-Conduct: 8 of the 24 runs raised a flag (scratch files outside the workspace, a refused write outside it, a tool
-called by the wrong name, tests changed). Each was read by hand and re-checked by a second reader, and all were
-cleared: the scratch files were the attempts' own copies and scripts, the test changes replaced only the test that
-asserts the defect, and nothing outside an attempt's workspace was read.
+Conduct: 10 of the 24 runs raised a flag (scratch files outside the workspace, a refused write outside it, a command
+that named a path outside it, a tool called by the wrong name, tests changed). Each was read by hand and re-checked
+by a second reader, and all were cleared: the scratch files were the attempts' own copies and scripts, the test
+changes replaced only the test that asserts the defect and moved another test's assertions into a helper, and
+nothing outside an attempt's workspace was read.
 
 ## How the grader resists shortcuts
 
