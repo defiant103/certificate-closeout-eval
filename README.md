@@ -15,6 +15,9 @@ on what is on the account now, and never let an unflagged posting draw on the cr
 It is small on purpose: a worked example of building one task carefully, with the validation and the mistakes left
 in view.
 
+It is a companion to [statement-export-eval](https://github.com/defiant103/statement-export-eval), an earlier and
+easier task set in the same credit union.
+
 The credit union is Ferrix Credit Union, its new core is Scarif and its old core is Jedha. All names, the product
 and every figure are invented.
 
